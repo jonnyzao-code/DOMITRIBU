@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom&net S.A.S. · Control Tributario + Google Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f4f7fc;
+      color: #1a2639;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      max-width: 1440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+      padding: 2rem 2rem 2.5rem;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #e9edf4;
+      padding-bottom: 1.75rem;
+    }
+    .header-left h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b1a33;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-left h1 i { color: #1e4f8a; font-size: 2rem; }
+    .header-left .sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4b5b73;
+      margin-top: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-left .sub i { color: #2d6bb8; }
+    .badge-sas {
+      background: #dce5f2;
+      color: #1a3d6e;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .header-stats {
+      display: flex;
+      gap: 2rem;
+      background: #f8faff;
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #dfe7f0;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1f3a5f;
+    }
+    .stat-item i { color: #2b6bb0; }
+    .stat-item span { font-weight: 700; color: #0a1e3c; margin-left: 0.2rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .search-box {
+      background: #f2f6fd;
+      border-radius: 40px;
+      padding: 0.3rem 0.3rem 0.3rem 1.2rem;
+      display: flex;
+      align-items: center;
+      border: 1px solid #d9e2ed;
+      flex: 1 1 240px;
+    }
+    .search-box:focus-within {
+      border-color: #1e5ba8;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30,91,168,0.12);
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      color: #1a2639;
+    }
+    .search-box input::placeholder { color: #8b9bb3; }
+    .btn-primary {
+      background: #1a4c7a;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #1a4c7a;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary:hover {
+      background: #0f3b60;
+      border-color: #0f3b60;
+      transform: scale(1.01);
+      box-shadow: 0 6px 12px -6px rgba(20,60,120,0.25);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #cbd7e8;
+      color: #1f3a5f;
+      font-weight: 500;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-outline:hover {
+      background: #e9eff8;
+      border-color: #a7bcd9;
+    }
+    .btn-success {
+      background: #1a7a4c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.15s;
+      border: 1px solid #1a7a4c;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-success:hover {
+      background: #0f5f3a;
+      border-color: #0f5f3a;
+      transform: scale(1.01);
+    }
+    .btn-success:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .table-wrapper {
+      border-radius: 20px;
+      border: 1px solid #e6ecf5;
+      overflow: auto;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,20,40,0.02);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 800px;
+    }
+    th {
+      text-align: left;
+      padding: 1rem 1rem 0.9rem 1.5rem;
+      background: #f8faff;
+      color: #1f3a5f;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #dee7f2;
+    }
+    td {
+      padding: 1rem 1rem 1rem 1.5rem;
+      border-bottom: 1px solid #eef3fa;
+      vertical-align: middle;
+      color: #1f2c44;
+    }
+    tr:last-child td { border-bottom: none; }
+    .obligacion-nombre { font-weight: 600; color: #0b1f3b; }
+    .fecha-cell { font-weight: 500; color: #1d3e68; }
+    .cronograma-cell {
+      background: #f1f6fe;
+      border-radius: 40px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #144074;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e6f0e9;
+      color: #0d552b;
+      padding: 0.2rem 0.9rem 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .status-badge i { font-size: 0.6rem; }
+    .status-badge.warning { background: #fff0d9; color: #934d0e; }
+    .status-badge.danger { background: #fee9e7; color: #b13a30; }
+    .acciones i {
+      color: #5e738f;
+      margin: 0 4px;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 1rem;
+      padding: 4px;
+      border-radius: 30px;
+    }
+    .acciones i:hover { color: #0f3b60; background: #e9eff8; }
+    .acciones .fa-pen-to-square { color: #2b6bb0; }
+    .acciones .fa-trash-can { color: #b13a30; }
+    .acciones .fa-list-check { color: #1f7b4d; }
+    .footer-actions {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(8,20,40,0.5);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal-card {
+      background: white;
+      max-width: 720px;
+      width: 95%;
+      padding: 2rem 2rem 1.8rem;
+      border-radius: 36px;
+      box-shadow: 0 40px 60px -20px rgba(0,0,0,0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+      color: #0b1a33;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-card .subtitle {
+      color: #4b5b73;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #eef3fa;
+      padding-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-card .close-modal {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #7b8aa6;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .procedure-step {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+      align-items: flex-start;
+      background: #fafcff;
+      padding: 0.9rem 1.1rem;
+      border-radius: 18px;
+      border-left: 5px solid #2b6bb0;
+      transition: 0.1s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .procedure-step.completed {
+      border-left-color: #1f7b4d;
+      background: #f0f8f2;
+    }
+    .procedure-step .step-num {
+      background: #dce5f2;
+      color: #1a3d6e;
+      font-weight: 700;
+      font-size: 0.75rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .procedure-step.completed .step-num {
+      background: #1f7b4d;
+      color: white;
+    }
+    .procedure-step .step-content { flex:1; }
+    .procedure-step .step-content strong {
+      display: block;
+      font-size:0.95rem;
+      margin-bottom:0.1rem;
+    }
+    .procedure-step .step-content p {
+      font-size:0.85rem;
+      color: #2a3f5e;
+      margin: 0 0 0.2rem 0;
+    }
+    .procedure-step .step-deadline {
+      font-size:0.7rem;
+      background: #e9eff8;
+      padding: 0.15rem 0.7rem;
+      border-radius: 40px;
+      color:#1a3d6e;
+      display: inline-block;
+      margin-top: 0.15rem;
+    }
+    .procedure-step.completed .step-deadline {
+      background: #d4e4d6;
+      color: #0d552b;
+    }
+    .soportes-section {
+      margin-top: 1.8rem;
+      border-top: 1px solid #e6ecf5;
+      padding-top: 1.2rem;
+    }
+    .soportes-section h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0b1a33;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .file-list {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+    .file-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8faff;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+      border: 1px solid #e9edf4;
+    }
+    .file-list li i { color: #2b6bb0; margin-right: 8px; }
+    .file-list li .file-size { color: #5e738f; font-size: 0.75rem; margin-left: 8px; }
+    .file-list li .remove-file {
+      color: #b13a30;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.9rem;
+    }
+    .file-list li .remove-file:hover { opacity: 0.7; }
+    .btn-group-steps {
+      display: flex;
+      gap: 0.6rem;
+      margin: 1.2rem 0 0.8rem;
+      flex-wrap: wrap;
+    }
+    .btn-group-steps .btn-primary { flex:1; justify-content:center; }
+    .btn-group-steps .btn-outline { flex:1; justify-content:center; }
+    .hidden-input { display: none; }
+    .auth-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      background: #fee9e7;
+      color: #b13a30;
+    }
+    .auth-status.authenticated {
+      background: #e6f0e9;
+      color: #0d552b;
+    }
+    @media (max-width:700px) {
+      body { padding: 1rem; }
+      .container { padding: 1.5rem 1rem; }
+      .header { flex-direction: column; }
+      .header-stats { width:100%; justify-content: space-around; flex-wrap:wrap; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .btn-group { justify-content: flex-start; }
+      .modal-card { padding: 1.5rem; }
+    }
+    .empty-message { text-align:center; padding:2.8rem 1rem; color:#677b98; font-weight:500; }
+    .empty-message i { font-size:2rem; color:#b6c9e2; margin-bottom:0.5rem; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+      <h1><i class="fas fa-file-invoice"></i> Dom&net S.A.S. <span class="badge-sas"><i class="fas fa-building"></i> SAS</span></h1>
+      <div class="sub"><i class="fas fa-calendar-alt"></i> Procedimientos + Soportes + Google Drive</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-item"><i class="fas fa-flag-checkered"></i> Total <span id="totalCount">6</span></div>
+      <div class="stat-item"><i class="fas fa-clock"></i> Pendientes <span id="pendingCount">3</span></div>
+      <div class="stat-item" id="authStatus"><i class="fas fa-circle"></i> <span id="authText">No autenticado</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Buscar obligación...">
+    </div>
+    <div class="btn-group">
+      <button class="btn-primary" id="addObligacionBtn"><i class="fas fa-plus-circle"></i> Nueva obligación</button>
+      <button class="btn-outline" id="refreshBtn"><i class="fas fa-rotate-right"></i> Actualizar</button>
+      <button class="btn-outline" id="authBtn"><i class="fab fa-google"></i> Conectar Drive</button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Obligación</th>
+          <th>Fecha presentación</th>
+          <th>Cronograma</th>
+          <th>Estado</th>
+          <th style="text-align: right;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn-outline" id="exportBtn"><i class="fas fa-download"></i> Exportar resumen</button>
+    <button class="btn-primary" id="printBtn" style="background: #2d5f8b;"><i class="fas fa-print"></i> Imprimir</button>
+  </div>
+</div>
+
+<!-- MODAL PROCEDIMIENTO -->
+<div class="modal-overlay" id="procedureModal">
+  <div class="modal-card">
+    <button class="close-modal" id="closeProcedureModal">&times;</button>
+    <h3><i class="fas fa-list-check" style="color:#1f7b4d;"></i> Paso a paso</h3>
+    <div class="subtitle">
+      <span id="procedureTitle">Obligación: <strong>Impuesto de Renta</strong></span>
+      <span id="procedureStatusBadge" class="status-badge">Pendiente</span>
+    </div>
+    <div id="procedureStepsContainer"></div>
+
+    <div class="soportes-section">
+      <h4><i class="fas fa-paperclip"></i> Soportes adjuntos</h4>
+      <ul class="file-list" id="fileList">
+        <li style="justify-content:center; color:#677b98; background:transparent; border:none;">No hay soportes cargados</li>
+      </ul>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn-outline" id="uploadFileBtn"><i class="fas fa-upload"></i> Seleccionar archivos</button>
+        <button class="btn-success" id="uploadToDriveBtn"><i class="fab fa-google-drive"></i> Subir a Drive</button>
+      </div>
+      <input type="file" id="fileInput" class="hidden-input" multiple>
+    </div>
+
+    <div class="btn-group-steps">
+      <button class="btn-primary" id="completeStepBtn"><i class="fas fa-check-circle"></i> Completar paso actual</button>
+      <button class="btn-outline" id="resetProcedureBtn"><i class="fas fa-undo-alt"></i> Reiniciar</button>
+    </div>
+    <button class="btn-outline" style="width:100%; margin-top:0.5rem;" id="closeProcedureBtn">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL AGREGAR -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-card">
+    <button class="close-modal" id="closeAddModal">&times;</button>
+    <h3><i class="fas fa-plus-circle" style="color:#1e4f8a;"></i> Nueva obligación</h3>
+    <p style="color:#3a4d6b; margin: 0.5rem 0 1.5rem;">Se agregará una obligación de ejemplo con procedimiento y soportes.</p>
+    <button class="btn-primary" id="confirmAddBtn"><i class="fas fa-check"></i> Agregar ejemplo</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ============================================================
+    // CONFIGURACIÓN DE GOOGLE DRIVE - CON TU CLIENT ID
+    // ============================================================
+    const CLIENT_ID = '340405696287-lffrnn29h4ojfge8dk413evig8ok6eas.apps.googleusercontent.com';
+    const API_KEY = ''; // No necesario para este flujo
+    const FOLDER_ID = '1tZ22o54EoOxKiUfiRKP703HeKCHQtQXl';
+    const SCOPES = 'https://www.googleapis.com/auth/drive.file';
+
+    let accessToken = null;
+    let tokenClient = null;
+
+    // ============================================================
+    // DATA INICIAL
+    // ============================================================
+    const defaultObligaciones = [
+      { 
+        id: 1, nombre: 'Impuesto de Renta', fecha: '2026-04-15', cronograma: 'Trimestral · abr 15', estado: 'Pendiente',
+        procedimiento: [
+          { paso: 'Recopilar ingresos y gastos del periodo', detalle: 'Reunir facturas, comprobantes y estados financieros.', plazo: '10 días antes' },
+          { paso: 'Calcular base gravable y depuración', detalle: 'Aplicar deducciones y depuración fiscal.', plazo: '8 días antes' },
+          { paso: 'Diligenciar formulario DIAN (110)', detalle: 'Completar declaración en MUISCA.', plazo: '5 días antes' },
+          { paso: 'Revisar y validar la declaración', detalle: 'Verificar que los datos coincidan con los soportes.', plazo: '3 días antes' },
+          { paso: 'Pagar el impuesto determinado', detalle: 'Realizar el pago a través de los canales autorizados.', plazo: 'Fecha límite' },
+          { paso: 'Presentar declaración y guardar soporte', detalle: 'Subir la declaración y guardar el recibo.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      },
+      { 
+        id: 2, nombre: 'IVA (bimestral)', fecha: '2026-03-10', cronograma: 'Bimestral · mar 10', estado: 'Pendiente',
+        procedimiento: [
+          { paso: 'Revisar ventas y compras del bimestre', detalle: 'Verificar facturación de compras y ventas.', plazo: '5 días antes' },
+          { paso: 'Calcular IVA generado y descontable', detalle: 'Aplicar tarifa del 19% y determinar saldo.', plazo: '3 días antes' },
+          { paso: 'Diligenciar formulario de IVA', detalle: 'Formulario 300 o 310 según corresponda.', plazo: '2 días antes' },
+          { paso: 'Revisar y corregir inconsistencias', detalle: 'Validar que los totales cuadren.', plazo: '1 día antes' },
+          { paso: 'Presentar y pagar ante la DIAN', detalle: 'Realizar el proceso en el portal.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      },
+      { 
+        id: 3, nombre: 'Retención en la fuente', fecha: '2026-02-28', cronograma: 'Mensual · feb 28', estado: 'Presentado',
+        procedimiento: [
+          { paso: 'Identificar pagos sujetos a retención', detalle: 'Revisar nómina, honorarios, servicios.', plazo: '3 días antes' },
+          { paso: 'Calcular retenciones aplicables', detalle: 'Aplicar tablas de retención.', plazo: '2 días antes' },
+          { paso: 'Generar y presentar declaración', detalle: 'Formulario 350.', plazo: '1 día antes' },
+          { paso: 'Pagar y archivar soporte', detalle: 'Realizar el pago y guardar el comprobante.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      },
+      { 
+        id: 4, nombre: 'ICA (Industria y Comercio)', fecha: '2026-05-20', cronograma: 'Trimestral · may 20', estado: 'Pendiente',
+        procedimiento: [
+          { paso: 'Calcular ingresos brutos del trimestre', detalle: 'Basado en facturación del periodo.', plazo: '10 días antes' },
+          { paso: 'Aplicar tarifa del ICA según actividad', detalle: 'Revisar código CIIU y tarifa municipal.', plazo: '7 días antes' },
+          { paso: 'Diligenciar declaración en el municipio', detalle: 'Plataforma de la alcaldía.', plazo: '3 días antes' },
+          { paso: 'Pagar y obtener paz y salvo', detalle: 'Realizar el pago y descargar el paz y salvo.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      },
+      { 
+        id: 5, nombre: 'Declaración de activos', fecha: '2026-01-31', cronograma: 'Anual · ene 31', estado: 'Presentado',
+        procedimiento: [
+          { paso: 'Actualizar inventario de activos fijos', detalle: 'Incluir compras y bajas del año.', plazo: '15 días antes' },
+          { paso: 'Valorar activos según normas', detalle: 'Aplicar ajustes por inflación.', plazo: '10 días antes' },
+          { paso: 'Diligenciar anexo de activos', detalle: 'Formulario de declaración de activos.', plazo: '5 días antes' },
+          { paso: 'Revisar y anexar a la renta', detalle: 'Validar y adjuntar a la declaración de renta.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      },
+      { 
+        id: 6, nombre: 'Parafiscales (SENA, ICBF)', fecha: '2026-03-25', cronograma: 'Mensual · mar 25', estado: 'Vencido',
+        procedimiento: [
+          { paso: 'Calcular nómina del mes', detalle: 'Identificar base de aportes parafiscales.', plazo: '5 días antes' },
+          { paso: 'Aplicar porcentajes SENA, ICBF, cajas', detalle: 'Usar tarifas vigentes.', plazo: '3 días antes' },
+          { paso: 'Diligenciar planilla PILA', detalle: 'Ingresar datos en el sistema PILA.', plazo: '2 días antes' },
+          { paso: 'Pagar y reportar', detalle: 'Realizar el pago y guardar el soporte.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      }
+    ];
+
+    let obligaciones = [...defaultObligaciones];
+    let currentId = 7;
+    let currentStepIndex = 0;
+    let currentObligacionId = null;
+
+    // ============================================================
+    // FUNCIONES DE AUTENTICACIÓN
+    // ============================================================
+    function loadGoogleAPI() {
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.onload = () => {
+          resolve();
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function authenticate() {
+      return new Promise((resolve, reject) => {
+        if (accessToken) {
+          updateAuthStatus(true);
+          resolve(accessToken);
+          return;
+        }
+
+        tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: CLIENT_ID,
+          scope: SCOPES,
+          callback: (tokenResponse) => {
+            if (tokenResponse.error) {
+              reject(tokenResponse.error);
+              return;
+            }
+            accessToken = tokenResponse.access_token;
+            updateAuthStatus(true);
+            resolve(accessToken);
+          },
+        });
+        tokenClient.requestAccessToken({ prompt: 'consent' });
+      });
+    }
+
+    function updateAuthStatus(authenticated) {
+      const statusEl = document.getElementById('authStatus');
+      const textEl = document.getElementById('authText');
+      if (authenticated) {
+        statusEl.className = 'stat-item auth-status authenticated';
+        textEl.textContent = 'Drive conectado';
+      } else {
+        statusEl.className = 'stat-item auth-status';
+        textEl.textContent = 'No autenticado';
+      }
+    }
+
+    // ============================================================
+    // FUNCIÓN PARA SUBIR ARCHIVOS A DRIVE
+    // ============================================================
+    function dataURLtoBlob(dataURL) {
+      const arr = dataURL.split(',');
+      const mime = arr[0].match(/:(.*?);/)[1];
+      const bstr = atob(arr[1]);
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], { type: mime });
+    }
+
+    async function uploadFileToDrive(fileData, folderId) {
+      try {
+        await authenticate();
+
+        const blob = dataURLtoBlob(fileData.dataURL);
+        const metadata = {
+          name: fileData.nombre,
+          parents: [folderId],
+        };
+
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', blob);
+
+        const response = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${accessToken}`,
+          },
+          body: form,
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error?.message || response.statusText);
+        }
+
+        return await response.json();
+      } catch (error) {
+        console.error('Error al subir a Drive:', error);
+        throw error;
+      }
+    }
+
+    async function uploadMultipleFilesToDrive(files, folderId) {
+      const results = [];
+      for (const file of files) {
+        try {
+          const result = await uploadFileToDrive(file, folderId);
+          results.push({ success: true, file: file.nombre, result });
+        } catch (error) {
+          results.push({ success: false, file: file.nombre, error: error.message });
+        }
+      }
+      return results;
+    }
+
+    // ============================================================
+    // FUNCIÓN PRINCIPAL DE SUBIDA
+    // ============================================================
+    async function uploadToDrive() {
+      const ob = obligaciones.find(o => o.id === currentObligacionId);
+      if (!ob) return;
+      if (!ob.archivos || ob.archivos.length === 0) {
+        alert('⚠️ No hay soportes cargados para subir a Drive.');
+        return;
+      }
+
+      const btn = document.getElementById('uploadToDriveBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Autenticando...';
+      btn.disabled = true;
+
+      try {
+        // Primero autenticar
+        await authenticate();
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subiendo archivos...';
+
+        const results = await uploadMultipleFilesToDrive(ob.archivos, FOLDER_ID);
+
+        const successCount = results.filter(r => r.success).length;
+        const failCount = results.filter(r => !r.success).length;
+
+        let message = `📤 Resultado de la subida a Drive:\n\n`;
+        message += `✅ Subidos: ${successCount}\n`;
+        if (failCount > 0) {
+          message += `❌ Fallidos: ${failCount}\n\n`;
+          message += `Detalles de errores:\n`;
+          results.filter(r => !r.success).forEach(r => {
+            message += `  - ${r.file}: ${r.error}\n`;
+          });
+        } else {
+          message += `\n🎉 ¡Todos los archivos fueron subidos exitosamente!\n`;
+          message += `📁 Carpeta: https://drive.google.com/drive/folders/${FOLDER_ID}`;
+        }
+
+        alert(message);
+      } catch (error) {
+        alert(`❌ Error: ${error.message}`);
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    // ============================================================
+    // FUNCIONES DE RENDER
+    // ============================================================
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      if (!data || data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-message"><i class="fas fa-inbox"></i><br>No hay obligaciones registradas</td></tr>`;
+        updateStats([]);
+        return;
+      }
+      let html = '';
+      data.forEach(ob => {
+        let statusClass = 'status-badge';
+        let icon = 'fa-circle-check';
+        if (ob.estado === 'Pendiente') { icon = 'fa-clock'; }
+        else if (ob.estado === 'Presentado') { icon = 'fa-circle-check'; }
+        else if (ob.estado === 'Vencido') { statusClass += ' danger'; icon = 'fa-triangle-exclamation'; }
+        else { statusClass += ' warning'; icon = 'fa-hourglass-half'; }
+
+        html += `<tr>
+          <td class="obligacion-nombre"><i class="fas fa-receipt" style="color:#2b6bb0; margin-right:8px;"></i>${ob.nombre}</td>
+          <td class="fecha-cell"><i class="far fa-calendar" style="margin-right:6px; color:#5e738f;"></i>${ob.fecha}</td>
+          <td><span class="cronograma-cell"><i class="far fa-clock" style="margin-right:6px;"></i>${ob.cronograma}</span></td>
+          <td><span class="${statusClass}"><i class="fas ${icon}"></i> ${ob.estado}</span></td>
+          <td style="text-align: right;" class="acciones">
+            <i class="fa-regular fa-list-check" data-id="${ob.id}" title="Ver paso a paso"></i>
+            <i class="fa-regular fa-pen-to-square" data-id="${ob.id}" title="Editar"></i>
+            <i class="fa-regular fa-trash-can" data-id="${ob.id}" title="Eliminar"></i>
+          </td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+      updateStats(data);
+      attachActionEvents();
+    }
+
+    function updateStats(data) {
+      document.getElementById('totalCount').textContent = data.length;
+      const pending = data.filter(d => d.estado === 'Pendiente' || d.estado === 'Vencido').length;
+      document.getElementById('pendingCount').textContent = pending;
+    }
+
+    function filterTable() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (!query) { renderTable(obligaciones); return; }
+      const filtered = obligaciones.filter(ob => 
+        ob.nombre.toLowerCase().includes(query) || 
+        ob.fecha.includes(query) || 
+        ob.cronograma.toLowerCase().includes(query) ||
+        ob.estado.toLowerCase().includes(query)
+      );
+      renderTable(filtered);
+    }
+
+    function attachActionEvents() {
+      document.querySelectorAll('.fa-list-check').forEach(el => {
+        el.addEventListener('click', function() {
+          const id = parseInt(this.dataset.id);
+          const ob = obligaciones.find(o => o.id === id);
+          if (ob) openProcedureModal(ob);
+        });
+      });
+
+      document.querySelectorAll('.fa-trash-can').forEach(el => {
+        el.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const id = parseInt(this.dataset.id);
+          if (confirm('¿Eliminar esta obligación?')) {
+            obligaciones = obligaciones.filter(ob => ob.id !== id);
+            renderTable(obligaciones);
+            document.getElementById('searchInput').value = '';
+          }
+        });
+      });
+
+      document.querySelectorAll('.fa-pen-to-square').forEach(el => {
+        el.addEventListener('click', function() {
+          const id = parseInt(this.dataset.id);
+          const ob = obligaciones.find(o => o.id === id);
+          if (ob) {
+            alert(`✏️ Editar obligación:\n${ob.nombre}\nFecha: ${ob.fecha}\nCronograma: ${ob.cronograma}\nEstado: ${ob.estado}`);
+          }
+        });
+      });
+    }
+
+    // ============================================================
+    // MODAL PROCEDIMIENTO
+    // ============================================================
+    function openProcedureModal(obligacion) {
+      currentObligacionId = obligacion.id;
+      const modal = document.getElementById('procedureModal');
+      document.getElementById('procedureTitle').innerHTML = `Obligación: <strong>${obligacion.nombre}</strong>`;
+      const statusBadge = document.getElementById('procedureStatusBadge');
+      statusBadge.textContent = obligacion.estado;
+      statusBadge.className = 'status-badge';
+      if (obligacion.estado === 'Pendiente') statusBadge.classList.add('warning');
+      else if (obligacion.estado === 'Vencido') statusBadge.classList.add('danger');
+      
+      if (obligacion.estado === 'Presentado') {
+        currentStepIndex = obligacion.procedimiento ? obligacion.procedimiento.length : 0;
+      } else {
+        if (currentStepIndex > (obligacion.procedimiento ? obligacion.procedimiento.length : 0)) {
+          currentStepIndex = 0;
+        }
+      }
+      renderProcedureSteps(obligacion);
+      renderFileList(obligacion);
+      modal.style.display = 'flex';
+    }
+
+    function renderProcedureSteps(obligacion) {
+      const container = document.getElementById('procedureStepsContainer');
+      if (!obligacion.procedimiento || obligacion.procedimiento.length === 0) {
+        container.innerHTML = `<p style="color:#677b98; padding:1rem 0;">Sin procedimiento definido.</p>`;
+        return;
+      }
+      let html = '';
+      obligacion.procedimiento.forEach((step, idx) => {
+        const completed = (idx < currentStepIndex) ? 'completed' : '';
+        html += `<div class="procedure-step ${completed}">
+          <div class="step-num">${idx+1}</div>
+          <div class="step-content">
+            <strong>${step.paso}</strong>
+            <p>${step.detalle}</p>
+            <span class="step-deadline"><i class="far fa-calendar-alt"></i> ${step.plazo}</span>
+          </div>
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderFileList(obligacion) {
+      const list = document.getElementById('fileList');
+      if (!obligacion.archivos || obligacion.archivos.length === 0) {
+        list.innerHTML = `<li style="justify-content:center; color:#677b98; background:transparent; border:none;">No hay soportes cargados</li>`;
+        return;
+      }
+      let html = '';
+      obligacion.archivos.forEach((file, index) => {
+        html += `<li>
+          <span><i class="fas fa-file-pdf"></i> ${file.nombre} <span class="file-size">(${file.size})</span></span>
+          <button class="remove-file" data-index="${index}" title="Eliminar"><i class="fas fa-trash-can"></i></button>
+        </li>`;
+      });
+      list.innerHTML = html;
+      list.querySelectorAll('.remove-file').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const idx = parseInt(this.dataset.index);
+          const ob = obligaciones.find(o => o.id === currentObligacionId);
+          if (ob) {
+            ob.archivos.splice(idx, 1);
+            renderFileList(ob);
+            renderTable(obligaciones);
+          }
+        });
+      });
+    }
+
+    function closeProcedureModal() {
+      document.getElementById('procedureModal').style.display = 'none';
+    }
+
+    // ============================================================
+    // ACCIONES DEL PROCEDIMIENTO
+    // ============================================================
+    function completeStep() {
+      const ob = obligaciones.find(o => o.id === currentObligacionId);
+      if (!ob || !ob.procedimiento || ob.procedimiento.length === 0) {
+        alert('No hay pasos para completar.');
+        return;
+      }
+      if (currentStepIndex < ob.procedimiento.length) {
+        currentStepIndex++;
+        if (currentStepIndex === ob.procedimiento.length) {
+          ob.estado = 'Presentado';
+          renderTable(obligaciones);
+        }
+        renderProcedureSteps(ob);
+        const statusBadge = document.getElementById('procedureStatusBadge');
+        statusBadge.textContent = ob.estado;
+        statusBadge.className = 'status-badge';
+        if (ob.estado === 'Pendiente') statusBadge.classList.add('warning');
+        else if (ob.estado === 'Vencido') statusBadge.classList.add('danger');
+        document.getElementById('procedureTitle').innerHTML = `Obligación: <strong>${ob.nombre}</strong>`;
+        if (currentStepIndex === ob.procedimiento.length) {
+          alert('✅ ¡Todos los pasos completados! La obligación ha sido marcada como "Presentado".');
+        } else {
+          alert(`✅ Paso ${currentStepIndex} completado. Siguiente: ${ob.procedimiento[currentStepIndex]?.paso || 'Finalizado'}`);
+        }
+      } else {
+        alert('ℹ️ Todos los pasos ya están completos.');
+      }
+    }
+
+    function resetProcedure() {
+      const ob = obligaciones.find(o => o.id === currentObligacionId);
+      if (!ob) return;
+      if (confirm('¿Reiniciar el procedimiento? Se volverán a poner todos los pasos como pendientes.')) {
+        currentStepIndex = 0;
+        ob.estado = 'Pendiente';
+        renderTable(obligaciones);
+        renderProcedureSteps(ob);
+        const statusBadge = document.getElementById('procedureStatusBadge');
+        statusBadge.textContent = 'Pendiente';
+        statusBadge.className = 'status-badge warning';
+        document.getElementById('procedureTitle').innerHTML = `Obligación: <strong>${ob.nombre}</strong>`;
+        alert('🔄 Procedimiento reiniciado.');
+      }
+    }
+
+    // ============================================================
+    // SOPORTES - MANEJO DE ARCHIVOS
+    // ============================================================
+    function uploadFiles() {
+      document.getElementById('fileInput').click();
+    }
+
+    function handleFileSelect(event) {
+      const files = event.target.files;
+      if (!files.length) return;
+      const ob = obligaciones.find(o => o.id === currentObligacionId);
+      if (!ob) return;
+      for (let file of files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          ob.archivos.push({
+            nombre: file.name,
+            size: (file.size / 1024).toFixed(1) + ' KB',
+            dataURL: e.target.result
+          });
+          renderFileList(ob);
+          renderTable(obligaciones);
+        };
+        reader.readAsDataURL(file);
+      }
+      document.getElementById('fileInput').value = '';
+    }
+
+    // ============================================================
+    // AGREGAR OBLIGACIÓN DEMO
+    // ============================================================
+    function addDemoObligacion() {
+      const newObl = {
+        id: currentId++,
+        nombre: 'Nueva obligación (demo)',
+        fecha: '2026-07-15',
+        cronograma: 'Mensual · jul 15',
+        estado: 'Pendiente',
+        procedimiento: [
+          { paso: 'Paso 1: Preparar documentación', detalle: 'Reunir todos los documentos requeridos.', plazo: '5 días antes' },
+          { paso: 'Paso 2: Calcular base', detalle: 'Realizar los cálculos correspondientes.', plazo: '3 días antes' },
+          { paso: 'Paso 3: Presentar declaración', detalle: 'Diligenciar y presentar el formulario.', plazo: 'Día de vencimiento' }
+        ],
+        archivos: []
+      };
+      obligaciones.push(newObl);
+      renderTable(obligaciones);
+      document.getElementById('searchInput').value = '';
+      document.getElementById('addModal').style.display = 'none';
+    }
+
+    // ============================================================
+    // EXPORT / PRINT
+    // ============================================================
+    function exportSummary() {
+      let text = 'RESUMEN OBLIGACIONES TRIBUTARIAS - Dom&net S.A.S.\n';
+      text += '------------------------------------------------\n';
+      obligaciones.forEach(o => {
+        const soportes = o.archivos ? o.archivos.length : 0;
+        text += `${o.nombre} | ${o.fecha} | ${o.cronograma} | ${o.estado} | Soportes: ${soportes}\n`;
+      });
+      text += `\nTotal: ${obligaciones.length}  ·  Pendientes/Vencidos: ${document.getElementById('pendingCount').textContent}`;
+      alert('📋 Copia el siguiente resumen:\n\n' + text);
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      renderTable(obligaciones);
+
+      // Cargar Google API
+      loadGoogleAPI().then(() => {
+        console.log('✅ Google API cargada correctamente');
+      }).catch((error) => {
+        console.error('❌ Error al cargar Google API:', error);
+      });
+
+      // Autenticación
+      document.getElementById('authBtn').addEventListener('click', function() {
+        authenticate().then(() => {
+          alert('✅ Autenticación exitosa. Ya puedes subir archivos a Drive.');
+        }).catch((error) => {
+          alert('❌ Error de autenticación: ' + error);
+        });
+      });
+
+      // Buscar
+      document.getElementById('searchInput').addEventListener('input', filterTable);
+
+      // Agregar
+      document.getElementById('addObligacionBtn').addEventListener('click', function() {
+        document.getElementById('addModal').style.display = 'flex';
+      });
+      document.getElementById('confirmAddBtn').addEventListener('click', addDemoObligacion);
+      document.getElementById('closeAddModal').addEventListener('click', function() {
+        document.getElementById('addModal').style.display = 'none';
+      });
+      document.getElementById('addModal').addEventListener('click', function(e) {
+        if (e.target === this) this.style.display = 'none';
+      });
+
+      // Procedimiento modal
+      document.getElementById('closeProcedureModal').addEventListener('click', closeProcedureModal);
+      document.getElementById('closeProcedureBtn').addEventListener('click', closeProcedureModal);
+      document.getElementById('procedureModal').addEventListener('click', function(e) {
+        if (e.target === this) closeProcedureModal();
+      });
+      document.getElementById('completeStepBtn').addEventListener('click', completeStep);
+      document.getElementById('resetProcedureBtn').addEventListener('click', resetProcedure);
+
+      // Soportes
+      document.getElementById('uploadFileBtn').addEventListener('click', uploadFiles);
+      document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+      document.getElementById('uploadToDriveBtn').addEventListener('click', uploadToDrive);
+
+      // Refrescar
+      document.getElementById('refreshBtn').addEventListener('click', function() {
+        renderTable(obligaciones);
+        document.getElementById('searchInput').value = '';
+      });
+
+      // Exportar e imprimir
+      document.getElementById('exportBtn').addEventListener('click', exportSummary);
+      document.getElementById('printBtn').addEventListener('click', function() { window.print(); });
+    });
+  })();
+</script>
+</body>
+</html>
